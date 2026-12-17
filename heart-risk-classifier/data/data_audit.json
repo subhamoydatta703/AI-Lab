@@ -1,0 +1,152 @@
+{
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+    "retrieved_utc": "2026-11-13T07:13:55.443236+00:00",
+    "license": "CC BY 4.0 per UCI dataset page; attribution in data/README.md",
+    "target_mapping": "0 -> 0; original 1,2,3,4 -> 1",
+    "parsing": "headerless CSV; 13 original features then num; ? is missing",
+    "sha256": {
+      "heart-disease.names": "ec7ed5aa4ed8321097808f47b836301c2a0c36f3bb09c40b8b43b622363e6b61",
+      "heart-disease.zip": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+      "processed.cleveland.data": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+      "processed.hungarian.data": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796",
+      "processed.switzerland.data": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314",
+      "processed.va.data": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f"
+    }
+  },
+  "cohorts": {
+    "cleveland": {
+      "rows": 303,
+      "raw_target_counts": {
+        "0": 164,
+        "1": 55,
+        "2": 36,
+        "3": 35,
+        "4": 13
+      },
+      "missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 0,
+        "exang": 0,
+        "oldpeak": 0,
+        "slope": 0,
+        "ca": 4,
+        "thal": 2
+      },
+      "invalid_categories": {},
+      "nonpositive_measurements": {
+        "age": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "thalach": 0
+      },
+      "negative_oldpeak": 0,
+      "exact_feature_duplicate_rows": 0
+    },
+    "hungarian": {
+      "rows": 294,
+      "raw_target_counts": {
+        "0": 188,
+        "1": 106
+      },
+      "missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 1,
+        "chol": 23,
+        "fbs": 8,
+        "restecg": 1,
+        "thalach": 1,
+        "exang": 1,
+        "oldpeak": 0,
+        "slope": 190,
+        "ca": 291,
+        "thal": 266
+      },
+      "invalid_categories": {},
+      "nonpositive_measurements": {
+        "age": 0,
+        "trestbps": 0,
+        "chol": 0,
+        "thalach": 0
+      },
+      "negative_oldpeak": 0,
+      "exact_feature_duplicate_rows": 1
+    },
+    "switzerland": {
+      "rows": 123,
+      "raw_target_counts": {
+        "0": 8,
+        "1": 48,
+        "2": 32,
+        "3": 30,
+        "4": 5
+      },
+      "missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 2,
+        "chol": 0,
+        "fbs": 75,
+        "restecg": 1,
+        "thalach": 1,
+        "exang": 1,
+        "oldpeak": 6,
+        "slope": 17,
+        "ca": 118,
+        "thal": 52
+      },
+      "invalid_categories": {},
+      "nonpositive_measurements": {
+        "age": 0,
+        "trestbps": 0,
+        "chol": 123,
+        "thalach": 0
+      },
+      "negative_oldpeak": 11,
+      "exact_feature_duplicate_rows": 0
+    },
+    "va": {
+      "rows": 200,
+      "raw_target_counts": {
+        "0": 51,
+        "1": 56,
+        "2": 41,
+        "3": 42,
+        "4": 10
+      },
+      "missing": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 56,
+        "chol": 7,
+        "fbs": 7,
+        "restecg": 0,
+        "thalach": 53,
+        "exang": 53,
+        "oldpeak": 56,
+        "slope": 102,
+        "ca": 198,
+        "thal": 166
+      },
+      "invalid_categories": {},
+      "nonpositive_measurements": {
+        "age": 0,
+        "trestbps": 1,
+        "chol": 49,
+        "thalach": 0
+      },
+      "negative_oldpeak": 1,
+      "exact_feature_duplicate_rows": 1
+    }
+  }
+}

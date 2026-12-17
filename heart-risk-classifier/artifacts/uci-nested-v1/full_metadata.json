@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "mode": "full",
+  "run_id": "uci-nested-v1",
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "positive_class": 1,
+  "candidate": {
+    "id": "logistic-12",
+    "family": "logistic",
+    "params": {
+      "C": 1.0,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false,
+    "threshold": 0.2408709253273174,
+    "accuracy": 0.7821782178217822,
+    "recall": 0.9064748201438849,
+    "specificity": 0.676829268292683,
+    "f2": 0.8571428571428571,
+    "status": "feasible",
+    "oof_brier": 0.11894156377336691,
+    "oof_log_loss": 0.38439762026740965,
+    "oof_roc_auc": 0.9055097385506229,
+    "oof_average_precision": 0.90257815691464
+  },
+  "threshold": 0.2408709253273174,
+  "selection_status": "feasible",
+  "score_bands": [
+    0.2,
+    0.8
+  ],
+  "show_score_bands": false,
+  "training_rows": 303,
+  "training_cohort": "cleveland",
+  "created_utc": "2026-11-13T07:18:52.521481+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "shap": "0.50.0",
+    "streamlit": "1.67.0",
+    "matplotlib": "3.11.2"
+  },
+  "code_hashes": {
+    "app.py": "ee51e2c9db20c56b481ad3786cad78b27a28b10a190a0a7c3a6005d75c251129",
+    "common.py": "55df428e54d59bf7d84e8bd769a937653408d7429df0064ce6bd50e6c1ccbe60",
+    "data_prep.py": "6de6901fb61e00d1b8c2fd2697183decf852057de3be5862b1f5adcfa7fae39c",
+    "diagnostics.py": "c323c233bb3dd22fa622fb70528dcecd7be4d5f01cbec5940bda794b42da199d",
+    "evaluate.py": "05859b8ab58afeddcc7998d537a28a5533b4e45ac1b0f0f55bce8691c09a0869",
+    "explain.py": "6928a0e546acf71ef6e6b2bf49379834bb87e11e84e30435b218682d533f7939",
+    "features.py": "010b5da7e28406bea7f45eafecc59f99a1fb85ed68a3277b60b5edfcfbeb48ac",
+    "metrics.py": "97a9b2525a0b9678c68537ec3738f54c29a06e1771e1edbb98bed55980817786",
+    "modeling.py": "0e63e812939c83897408d98f5f096c155b1cfc3f8d5e4e0b2ec1d1347f673e94",
+    "predict.py": "7a837a24e3fad2b46ec373ab06a8e4e0c1a190ef9ed8d76ca92aa9afbcafb9e7",
+    "reporting.py": "8fc912da862c73e4628abab9870967fa898ea46db8e00046f90cdf9f0af59c3b",
+    "schema.py": "4b637302fe2784beef30925b3b71ba6bcecb497afcf496a9be338ea64043c855",
+    "selection.py": "b04049676cc29b77e6593e6b44d0c17292c134a14273e4fd043bb56d102e8bc7",
+    "splitting.py": "a0cf1c55432ac85ca486026885194692e6ca7c69489811d2ba7d0f38cf8471a7",
+    "train.py": "be7eeee9e8278f60080abde34add0edbc67cd0b89fa16518d580a8762d2e8593"
+  },
+  "data_hashes": {
+    "heart-disease.names": "ec7ed5aa4ed8321097808f47b836301c2a0c36f3bb09c40b8b43b622363e6b61",
+    "heart-disease.zip": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+    "processed.cleveland.data": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "processed.hungarian.data": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796",
+    "processed.switzerland.data": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314",
+    "processed.va.data": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f"
+  },
+  "config_sha256": "b92e6ed21086ccdeabb8a8190b9e0d695b674372cb2b358cc98851cdcf54e941",
+  "numeric_support": {
+    "age": [
+      29.0,
+      77.0
+    ],
+    "trestbps": [
+      94.0,
+      200.0
+    ],
+    "chol": [
+      126.0,
+      564.0
+    ],
+    "thalach": [
+      71.0,
+      202.0
+    ],
+    "oldpeak": [
+      0.0,
+      6.2
+    ]
+  },
+  "evaluation_reference": "reports/uci-nested-v1/internal_metrics.json",
+  "scope": "Educational recorded disease-presence classifier, not future-event risk",
+  "artifact_sha256": "6d6fd6b339a755f7c5b67c8577a4569aea286d980ad8057bbb442b04c5a93f37"
+}

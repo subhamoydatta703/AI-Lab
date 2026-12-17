@@ -1,0 +1,540 @@
+{
+  "full": {
+    "hungarian": {
+      "eligibility": {
+        "cohort": "hungarian",
+        "mode": "full",
+        "source_rows": 294,
+        "eligible_rows": 1,
+        "excluded_rows": 293,
+        "reason_counts_may_overlap": {
+          "missing_required_measurement": 293,
+          "invalid_target": 0,
+          "invalid_category": 0,
+          "invalid_numeric": 0,
+          "overlap_with_development_features": 0,
+          "within_cohort_duplicate_rows": 0
+        },
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps"
+      },
+      "selected": {
+        "n": 1,
+        "positives": 1,
+        "negatives": 0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "accuracy": 1.0,
+        "recall": 1.0,
+        "specificity": null,
+        "precision": 1.0,
+        "npv": null,
+        "f1": 1.0,
+        "f2": 1.0,
+        "balanced_accuracy": null,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier": 0.0009304248192632947,
+        "log_loss": 0.030977760213990315,
+        "undefined_metric_reason": "One or both true classes absent; inspect denominators"
+      },
+      "default_0_5": {
+        "n": 1,
+        "positives": 1,
+        "negatives": 0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "accuracy": 1.0,
+        "recall": 1.0,
+        "specificity": null,
+        "precision": 1.0,
+        "npv": null,
+        "f1": 1.0,
+        "f2": 1.0,
+        "balanced_accuracy": null,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier": 0.0009304248192632947,
+        "log_loss": 0.030977760213990315,
+        "undefined_metric_reason": "One or both true classes absent; inspect denominators"
+      },
+      "bootstrap95": {
+        "accuracy": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "specificity": null,
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "npv": null,
+        "f1": [
+          1.0,
+          1.0
+        ],
+        "f2": [
+          1.0,
+          1.0
+        ],
+        "balanced_accuracy": null,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier": [
+          0.0009304248192632947,
+          0.0009304248192632947
+        ],
+        "log_loss": [
+          0.030977760213990315,
+          0.030977760213990315
+        ]
+      },
+      "recall_wilson95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "specificity_wilson95": null,
+      "limitation": "Complete-input subset; missingness exclusions can introduce selection bias. Small samples limit inference."
+    },
+    "switzerland": {
+      "eligibility": {
+        "cohort": "switzerland",
+        "mode": "full",
+        "source_rows": 123,
+        "eligible_rows": 0,
+        "excluded_rows": 123,
+        "reason_counts_may_overlap": {
+          "missing_required_measurement": 123,
+          "invalid_target": 0,
+          "invalid_category": 0,
+          "invalid_numeric": 123,
+          "overlap_with_development_features": 0,
+          "within_cohort_duplicate_rows": 0
+        },
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps"
+      },
+      "not_scored_reason": "No complete, valid, non-overlapping records for this input mode"
+    },
+    "va": {
+      "eligibility": {
+        "cohort": "va",
+        "mode": "full",
+        "source_rows": 200,
+        "eligible_rows": 1,
+        "excluded_rows": 199,
+        "reason_counts_may_overlap": {
+          "missing_required_measurement": 199,
+          "invalid_target": 0,
+          "invalid_category": 0,
+          "invalid_numeric": 49,
+          "overlap_with_development_features": 0,
+          "within_cohort_duplicate_rows": 0
+        },
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps"
+      },
+      "selected": {
+        "n": 1,
+        "positives": 1,
+        "negatives": 0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "accuracy": 1.0,
+        "recall": 1.0,
+        "specificity": null,
+        "precision": 1.0,
+        "npv": null,
+        "f1": 1.0,
+        "f2": 1.0,
+        "balanced_accuracy": null,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier": 0.02446674646231788,
+        "log_loss": 0.17009875786609885,
+        "undefined_metric_reason": "One or both true classes absent; inspect denominators"
+      },
+      "default_0_5": {
+        "n": 1,
+        "positives": 1,
+        "negatives": 0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "accuracy": 1.0,
+        "recall": 1.0,
+        "specificity": null,
+        "precision": 1.0,
+        "npv": null,
+        "f1": 1.0,
+        "f2": 1.0,
+        "balanced_accuracy": null,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier": 0.02446674646231788,
+        "log_loss": 0.17009875786609885,
+        "undefined_metric_reason": "One or both true classes absent; inspect denominators"
+      },
+      "bootstrap95": {
+        "accuracy": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "specificity": null,
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "npv": null,
+        "f1": [
+          1.0,
+          1.0
+        ],
+        "f2": [
+          1.0,
+          1.0
+        ],
+        "balanced_accuracy": null,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier": [
+          0.02446674646231788,
+          0.02446674646231788
+        ],
+        "log_loss": [
+          0.17009875786609885,
+          0.17009875786609885
+        ]
+      },
+      "recall_wilson95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "specificity_wilson95": null,
+      "limitation": "Complete-input subset; missingness exclusions can introduce selection bias. Small samples limit inference."
+    }
+  },
+  "reduced": {
+    "hungarian": {
+      "eligibility": {
+        "cohort": "hungarian",
+        "mode": "reduced",
+        "source_rows": 294,
+        "eligible_rows": 95,
+        "excluded_rows": 199,
+        "reason_counts_may_overlap": {
+          "missing_required_measurement": 199,
+          "invalid_target": 0,
+          "invalid_category": 0,
+          "invalid_numeric": 0,
+          "overlap_with_development_features": 0,
+          "within_cohort_duplicate_rows": 0
+        },
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps"
+      },
+      "selected": {
+        "n": 95,
+        "positives": 68,
+        "negatives": 27,
+        "confusion_matrix": [
+          [
+            8,
+            19
+          ],
+          [
+            2,
+            66
+          ]
+        ],
+        "accuracy": 0.7789473684210526,
+        "recall": 0.9705882352941176,
+        "specificity": 0.2962962962962963,
+        "precision": 0.7764705882352941,
+        "npv": 0.8,
+        "f1": 0.8627450980392157,
+        "f2": 0.9243697478991597,
+        "balanced_accuracy": 0.633442265795207,
+        "roc_auc": 0.8578431372549019,
+        "average_precision": 0.9302301400330664,
+        "brier": 0.13312272932084984,
+        "log_loss": 0.417762144864988,
+        "undefined_metric_reason": null
+      },
+      "default_0_5": {
+        "n": 95,
+        "positives": 68,
+        "negatives": 27,
+        "confusion_matrix": [
+          [
+            15,
+            12
+          ],
+          [
+            6,
+            62
+          ]
+        ],
+        "accuracy": 0.8105263157894737,
+        "recall": 0.9117647058823529,
+        "specificity": 0.5555555555555556,
+        "precision": 0.8378378378378378,
+        "npv": 0.7142857142857143,
+        "f1": 0.8732394366197183,
+        "f2": 0.8959537572254336,
+        "balanced_accuracy": 0.7336601307189543,
+        "roc_auc": 0.8578431372549019,
+        "average_precision": 0.9302301400330664,
+        "brier": 0.13312272932084984,
+        "log_loss": 0.417762144864988,
+        "undefined_metric_reason": null
+      },
+      "bootstrap95": {
+        "accuracy": [
+          0.6947368421052632,
+          0.8526315789473684
+        ],
+        "recall": [
+          0.9230769230769231,
+          1.0
+        ],
+        "specificity": [
+          0.13333333333333333,
+          0.46887335526315777
+        ],
+        "precision": [
+          0.6867294760437097,
+          0.8554216867469879
+        ],
+        "npv": [
+          0.5,
+          1.0
+        ],
+        "f1": [
+          0.8028169014084507,
+          0.9146341463414634
+        ],
+        "f2": [
+          0.8779761904761905,
+          0.958005249343832
+        ],
+        "balanced_accuracy": [
+          0.5488739161659287,
+          0.717391304347826
+        ],
+        "roc_auc": [
+          0.7617258844603672,
+          0.9324762196545284
+        ],
+        "average_precision": [
+          0.860871162340311,
+          0.9769119212425441
+        ],
+        "brier": [
+          0.09689315242070058,
+          0.17830032954338784
+        ],
+        "log_loss": [
+          0.3214195724882776,
+          0.5355876192165797
+        ]
+      },
+      "recall_wilson95": [
+        0.8989536863477694,
+        0.9918968204568701
+      ],
+      "specificity_wilson95": [
+        0.1585304046977976,
+        0.4848068296414814
+      ],
+      "limitation": "Complete-input subset; missingness exclusions can introduce selection bias. Small samples limit inference."
+    },
+    "switzerland": {
+      "eligibility": {
+        "cohort": "switzerland",
+        "mode": "reduced",
+        "source_rows": 123,
+        "eligible_rows": 0,
+        "excluded_rows": 123,
+        "reason_counts_may_overlap": {
+          "missing_required_measurement": 77,
+          "invalid_target": 0,
+          "invalid_category": 0,
+          "invalid_numeric": 123,
+          "overlap_with_development_features": 0,
+          "within_cohort_duplicate_rows": 0
+        },
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps"
+      },
+      "not_scored_reason": "No complete, valid, non-overlapping records for this input mode"
+    },
+    "va": {
+      "eligibility": {
+        "cohort": "va",
+        "mode": "reduced",
+        "source_rows": 200,
+        "eligible_rows": 64,
+        "excluded_rows": 136,
+        "reason_counts_may_overlap": {
+          "missing_required_measurement": 113,
+          "invalid_target": 0,
+          "invalid_category": 0,
+          "invalid_numeric": 49,
+          "overlap_with_development_features": 0,
+          "within_cohort_duplicate_rows": 0
+        },
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps"
+      },
+      "selected": {
+        "n": 64,
+        "positives": 54,
+        "negatives": 10,
+        "confusion_matrix": [
+          [
+            1,
+            9
+          ],
+          [
+            0,
+            54
+          ]
+        ],
+        "accuracy": 0.859375,
+        "recall": 1.0,
+        "specificity": 0.1,
+        "precision": 0.8571428571428571,
+        "npv": 1.0,
+        "f1": 0.9230769230769231,
+        "f2": 0.967741935483871,
+        "balanced_accuracy": 0.55,
+        "roc_auc": 0.6962962962962963,
+        "average_precision": 0.9170686405474353,
+        "brier": 0.11291377861112316,
+        "log_loss": 0.38264862493780827,
+        "undefined_metric_reason": null
+      },
+      "default_0_5": {
+        "n": 64,
+        "positives": 54,
+        "negatives": 10,
+        "confusion_matrix": [
+          [
+            2,
+            8
+          ],
+          [
+            0,
+            54
+          ]
+        ],
+        "accuracy": 0.875,
+        "recall": 1.0,
+        "specificity": 0.2,
+        "precision": 0.8709677419354839,
+        "npv": 1.0,
+        "f1": 0.9310344827586207,
+        "f2": 0.9712230215827338,
+        "balanced_accuracy": 0.6,
+        "roc_auc": 0.6962962962962963,
+        "average_precision": 0.9170686405474353,
+        "brier": 0.11291377861112316,
+        "log_loss": 0.38264862493780827,
+        "undefined_metric_reason": null
+      },
+      "bootstrap95": {
+        "accuracy": [
+          0.765625,
+          0.9375
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "specificity": [
+          0.0,
+          0.3333333333333333
+        ],
+        "precision": [
+          0.765625,
+          0.9375
+        ],
+        "npv": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.8672566371681416,
+          0.967741935483871
+        ],
+        "f2": [
+          0.9423076923076923,
+          0.9868421052631579
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.6666666666666666
+        ],
+        "roc_auc": [
+          0.4853888065319808,
+          0.8727358490566037
+        ],
+        "average_precision": [
+          0.8383043059558227,
+          0.9809813080386058
+        ],
+        "brier": [
+          0.060309569003896966,
+          0.17167465968637705
+        ],
+        "log_loss": [
+          0.23936641604285602,
+          0.5474416793488628
+        ]
+      },
+      "recall_wilson95": [
+        0.9335864119091037,
+        1.0000000000000002
+      ],
+      "specificity_wilson95": [
+        0.017876213095072896,
+        0.4041500267952385
+      ],
+      "limitation": "Complete-input subset; missingness exclusions can introduce selection bias. Small samples limit inference."
+    }
+  }
+}

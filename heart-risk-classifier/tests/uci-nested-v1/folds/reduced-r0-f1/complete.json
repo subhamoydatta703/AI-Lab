@@ -1,0 +1,406 @@
+{
+  "winner": {
+    "id": "forest-02",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": false,
+    "threshold": 0.34761520514983135,
+    "accuracy": 0.7975206611570248,
+    "recall": 0.9009009009009009,
+    "specificity": 0.7099236641221374,
+    "f2": 0.8591065292096219,
+    "status": "feasible",
+    "oof_brier": 0.1446863070136999,
+    "oof_log_loss": 0.44590739977923655,
+    "oof_roc_auc": 0.8746303555463861,
+    "oof_average_precision": 0.869102732758406
+  },
+  "selected": {
+    "n": 61,
+    "positives": 28,
+    "negatives": 33,
+    "confusion_matrix": [
+      [
+        20,
+        13
+      ],
+      [
+        5,
+        23
+      ]
+    ],
+    "accuracy": 0.7049180327868853,
+    "recall": 0.8214285714285714,
+    "specificity": 0.6060606060606061,
+    "precision": 0.6388888888888888,
+    "npv": 0.8,
+    "f1": 0.71875,
+    "f2": 0.777027027027027,
+    "balanced_accuracy": 0.7137445887445888,
+    "roc_auc": 0.8484848484848484,
+    "average_precision": 0.8260950008911965,
+    "brier": 0.16423736692045543,
+    "log_loss": 0.48387000123319873,
+    "undefined_metric_reason": null
+  },
+  "default_0_5": {
+    "n": 61,
+    "positives": 28,
+    "negatives": 33,
+    "confusion_matrix": [
+      [
+        27,
+        6
+      ],
+      [
+        8,
+        20
+      ]
+    ],
+    "accuracy": 0.7704918032786885,
+    "recall": 0.7142857142857143,
+    "specificity": 0.8181818181818182,
+    "precision": 0.7692307692307693,
+    "npv": 0.7714285714285715,
+    "f1": 0.7407407407407407,
+    "f2": 0.7246376811594203,
+    "balanced_accuracy": 0.7662337662337663,
+    "roc_auc": 0.8484848484848484,
+    "average_precision": 0.8260950008911965,
+    "brier": 0.16423736692045543,
+    "log_loss": 0.48387000123319873,
+    "undefined_metric_reason": null
+  },
+  "training": {
+    "n": 242,
+    "positives": 111,
+    "negatives": 131,
+    "confusion_matrix": [
+      [
+        117,
+        14
+      ],
+      [
+        0,
+        111
+      ]
+    ],
+    "accuracy": 0.9421487603305785,
+    "recall": 1.0,
+    "specificity": 0.8931297709923665,
+    "precision": 0.888,
+    "npv": 1.0,
+    "f1": 0.940677966101695,
+    "f2": 0.9753954305799648,
+    "balanced_accuracy": 0.9465648854961832,
+    "roc_auc": 0.997249157554501,
+    "average_precision": 0.9968314025989299,
+    "brier": 0.05139106080458772,
+    "log_loss": 0.2143549694696617,
+    "undefined_metric_reason": null
+  },
+  "families": {
+    "logistic": {
+      "candidate": {
+        "id": "logistic-06",
+        "family": "logistic",
+        "params": {
+          "C": 1.0,
+          "class_weight": null
+        },
+        "engineered": false,
+        "calibrated": true,
+        "threshold": 0.31875690323048883,
+        "accuracy": 0.768595041322314,
+        "recall": 0.9009009009009009,
+        "specificity": 0.6564885496183206,
+        "f2": 0.8488964346349746,
+        "status": "feasible",
+        "oof_brier": 0.1457599797623604,
+        "oof_log_loss": 0.45474491573851583,
+        "oof_roc_auc": 0.8704353208170003,
+        "oof_average_precision": 0.8504491188756154
+      },
+      "metrics": {
+        "n": 61,
+        "positives": 28,
+        "negatives": 33,
+        "confusion_matrix": [
+          [
+            22,
+            11
+          ],
+          [
+            3,
+            25
+          ]
+        ],
+        "accuracy": 0.7704918032786885,
+        "recall": 0.8928571428571429,
+        "specificity": 0.6666666666666666,
+        "precision": 0.6944444444444444,
+        "npv": 0.88,
+        "f1": 0.78125,
+        "f2": 0.8445945945945946,
+        "balanced_accuracy": 0.7797619047619048,
+        "roc_auc": 0.8593073593073592,
+        "average_precision": 0.8474842410368225,
+        "brier": 0.15200750109678257,
+        "log_loss": 0.4592798151825005,
+        "undefined_metric_reason": null
+      }
+    },
+    "svm": {
+      "candidate": {
+        "id": "svm-05",
+        "family": "svm",
+        "params": {
+          "C": 1.0,
+          "gamma": 0.1,
+          "class_weight": "balanced"
+        },
+        "engineered": false,
+        "calibrated": true,
+        "threshold": 0.2933853226410985,
+        "accuracy": 0.7396694214876033,
+        "recall": 0.9009009009009009,
+        "specificity": 0.6030534351145038,
+        "f2": 0.8389261744966443,
+        "status": "feasible",
+        "oof_brier": 0.1490010468990727,
+        "oof_log_loss": 0.46417903507121455,
+        "oof_roc_auc": 0.8653462622928272,
+        "oof_average_precision": 0.8568503704835362
+      },
+      "metrics": {
+        "n": 61,
+        "positives": 28,
+        "negatives": 33,
+        "confusion_matrix": [
+          [
+            21,
+            12
+          ],
+          [
+            4,
+            24
+          ]
+        ],
+        "accuracy": 0.7377049180327869,
+        "recall": 0.8571428571428571,
+        "specificity": 0.6363636363636364,
+        "precision": 0.6666666666666666,
+        "npv": 0.84,
+        "f1": 0.75,
+        "f2": 0.8108108108108109,
+        "balanced_accuracy": 0.7467532467532467,
+        "roc_auc": 0.8268398268398268,
+        "average_precision": 0.7949135893853237,
+        "brier": 0.1769672843825661,
+        "log_loss": 0.523526836348048,
+        "undefined_metric_reason": null
+      }
+    },
+    "forest": {
+      "candidate": {
+        "id": "forest-02",
+        "family": "forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": null,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "class_weight": "balanced"
+        },
+        "engineered": true,
+        "calibrated": false,
+        "threshold": 0.34761520514983135,
+        "accuracy": 0.7975206611570248,
+        "recall": 0.9009009009009009,
+        "specificity": 0.7099236641221374,
+        "f2": 0.8591065292096219,
+        "status": "feasible",
+        "oof_brier": 0.1446863070136999,
+        "oof_log_loss": 0.44590739977923655,
+        "oof_roc_auc": 0.8746303555463861,
+        "oof_average_precision": 0.869102732758406
+      },
+      "metrics": {
+        "n": 61,
+        "positives": 28,
+        "negatives": 33,
+        "confusion_matrix": [
+          [
+            20,
+            13
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "accuracy": 0.7049180327868853,
+        "recall": 0.8214285714285714,
+        "specificity": 0.6060606060606061,
+        "precision": 0.6388888888888888,
+        "npv": 0.8,
+        "f1": 0.71875,
+        "f2": 0.777027027027027,
+        "balanced_accuracy": 0.7137445887445888,
+        "roc_auc": 0.8484848484848484,
+        "average_precision": 0.8260950008911965,
+        "brier": 0.16423736692045543,
+        "log_loss": 0.48387000123319873,
+        "undefined_metric_reason": null
+      }
+    },
+    "boosting": {
+      "candidate": {
+        "id": "boosting-06",
+        "family": "boosting",
+        "params": {
+          "n_estimators": 50,
+          "learning_rate": 0.1,
+          "max_depth": 1,
+          "min_samples_leaf": 10
+        },
+        "engineered": false,
+        "calibrated": false,
+        "threshold": 0.3269611850028071,
+        "accuracy": 0.7603305785123967,
+        "recall": 0.9009009009009009,
+        "specificity": 0.6412213740458015,
+        "f2": 0.8460236886632826,
+        "status": "feasible",
+        "oof_brier": 0.1596475815855108,
+        "oof_log_loss": 0.4874402028389811,
+        "oof_roc_auc": 0.8466061481328657,
+        "oof_average_precision": 0.8273820158811402
+      },
+      "metrics": {
+        "n": 61,
+        "positives": 28,
+        "negatives": 33,
+        "confusion_matrix": [
+          [
+            23,
+            10
+          ],
+          [
+            3,
+            25
+          ]
+        ],
+        "accuracy": 0.7868852459016393,
+        "recall": 0.8928571428571429,
+        "specificity": 0.696969696969697,
+        "precision": 0.7142857142857143,
+        "npv": 0.8846153846153846,
+        "f1": 0.7936507936507936,
+        "f2": 0.8503401360544217,
+        "balanced_accuracy": 0.79491341991342,
+        "roc_auc": 0.8777056277056278,
+        "average_precision": 0.8491069298295262,
+        "brier": 0.145521128218632,
+        "log_loss": 0.45942107811967225,
+        "undefined_metric_reason": null
+      }
+    }
+  },
+  "baselines": {
+    "most_frequent": {
+      "n": 61,
+      "positives": 28,
+      "negatives": 33,
+      "confusion_matrix": [
+        [
+          33,
+          0
+        ],
+        [
+          28,
+          0
+        ]
+      ],
+      "accuracy": 0.5409836065573771,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "precision": null,
+      "npv": 0.5409836065573771,
+      "f1": 0.0,
+      "f2": 0.0,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "average_precision": 0.45901639344262296,
+      "brier": 0.45901639344262296,
+      "log_loss": 16.54462778516853,
+      "undefined_metric_reason": null
+    },
+    "stratified": {
+      "n": 61,
+      "positives": 28,
+      "negatives": 33,
+      "confusion_matrix": [
+        [
+          17,
+          16
+        ],
+        [
+          19,
+          9
+        ]
+      ],
+      "accuracy": 0.4262295081967213,
+      "recall": 0.32142857142857145,
+      "specificity": 0.5151515151515151,
+      "precision": 0.36,
+      "npv": 0.4722222222222222,
+      "f1": 0.33962264150943394,
+      "f2": 0.3284671532846715,
+      "balanced_accuracy": 0.41829004329004327,
+      "roc_auc": 0.4182900432900433,
+      "average_precision": 0.4271896955503513,
+      "brier": 0.5737704918032787,
+      "log_loss": 20.680784731460665,
+      "undefined_metric_reason": null
+    },
+    "constant": {
+      "n": 61,
+      "positives": 28,
+      "negatives": 33,
+      "confusion_matrix": [
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "accuracy": 0.45901639344262296,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.45901639344262296,
+      "npv": null,
+      "f1": 0.6292134831460674,
+      "f2": 0.8092485549132948,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "average_precision": 0.45901639344262296,
+      "brier": 0.5409836065573771,
+      "log_loss": 19.499025603948624,
+      "undefined_metric_reason": null
+    }
+  },
+  "repeat": 0,
+  "fold": 1,
+  "mode": "reduced"
+}

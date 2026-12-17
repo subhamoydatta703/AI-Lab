@@ -1,0 +1,8 @@
+{
+  "artifact_hashes": {
+    "full": "6d6fd6b339a755f7c5b67c8577a4569aea286d980ad8057bbb442b04c5a93f37",
+    "reduced": "9a67926f6469f7dbb8d9b65ff50227c9bd33505b402e713501d50609643f62f9"
+  },
+  "frozen_utc": "2026-11-13T07:19:02.881031+00:00",
+  "policy": "complete supported inputs only; exclude invalid values and exact development overlaps"
+}

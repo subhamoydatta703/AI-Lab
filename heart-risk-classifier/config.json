@@ -1,0 +1,19 @@
+{
+  "run_id": "uci-nested-v1",
+  "seeds": [42, 137],
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "calibration_folds": 3,
+  "candidate_seed": 2026,
+  "candidates_per_family": 12,
+  "recall_target": 0.9,
+  "specificity_floor": 0.6,
+  "simplicity_tolerance": 0.01,
+  "family_order": ["logistic", "svm", "forest", "boosting"],
+  "n_jobs": 4,
+  "bootstrap_samples": 1000,
+  "score_bands": [0.2, 0.8],
+  "show_score_bands": false,
+  "external_policy": "complete supported inputs only; exclude invalid values and exact development overlaps",
+  "notes": "Frozen before new model results. No oversampling. Calibration and feature choice count within each family's 12 candidates. Bands disabled by default pending clinical validation."
+}

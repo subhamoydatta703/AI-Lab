@@ -1,176 +1,177 @@
-"""Data preparation for the Heart Disease Risk Classifier (prototype).
+"""Explicit official-data acquisition, audit, and hash-verified offline loading."""
 
-Loads the UCI Heart Disease dataset (Cleveland subset: 303 patients, 13 features):
-  1. Primary source:  ucimlrepo.fetch_ucirepo(id=45)   (requires internet once)
-  2. Fallback source: a local CSV at ``data/heart.csv`` with the standard 13 UCI
-     columns (age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
-     oldpeak, slope, ca, thal, target).
-
-This module only loads + cleans + maps columns to report groups.  It does not
-learn/train anything.
-"""
-from __future__ import annotations
-
-import os
+import argparse
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-# Standard UCI Heart Disease column names (Cleveland, 13 features + target).
-UCI_COLUMNS: list[str] = [
-    "age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
-    "thalach", "exang", "oldpeak", "slope", "ca", "thal", "target",
-]
+from common import ROOT, read_json, sha256, write_json
+from schema import CATEGORIES, COLUMNS, MODES, binary_target, validate_features
 
-# Which medical-report group each input column belongs to.  Keys match the
-# form sections in app.py.
-REPORT_GROUPS: dict[str, list[str]] = {
-    "Lipid / Blood Report": ["chol", "fbs"],
-    "ECG Report": ["restecg", "thalach", "oldpeak", "slope", "exang"],
-    "Echocardiography Report": ["ca", "thal"],
-    "Demographics / Clinical": ["age", "sex", "cp", "trestbps"],
+DATA = ROOT / "data"
+URL = "https://archive.ics.uci.edu/static/public/45/heart+disease.zip"
+FILES = {
+    "cleveland": "processed.cleveland.data",
+    "hungarian": "processed.hungarian.data",
+    "switzerland": "processed.switzerland.data",
+    "va": "processed.va.data",
 }
 
-# Categorical / ordered-categorical columns (kept out of the numeric scaler,
-# fed to one-hot / categorical handling downstream).
-CATEGORICAL_COLUMNS: list[str] = [
-    "sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal",
-]
 
-# In the raw Cleveland file missing values are written as '?' (mostly ca, thal).
-MISSING_MARKER = "?"
-
-# UCI ML repo dataset id for "Heart Disease" (Cleveland).
-HEART_UCI_ID = 45
-
-
-def load_heart_data(data_dir: str | os.PathLike = "data") -> pd.DataFrame:
-    """Return the 14-column UCI Heart Disease frame with standard names.
-
-    Tries the online ucimlrepo API (HEART_UCI_ID) first; on any failure it
-    reads a local CSV at ``data_dir/heart.csv``.  Raises a clear RuntimeError
-    only if both paths fail.
-    """
-    frame: pd.DataFrame | None = None
-    source = ""
-
-    # --- Attempt 1: online fetch ---
-    try:
-        from ucimlrepo import fetch_ucirepo
-
-        heart = fetch_ucirepo(id=HEART_UCI_ID)
-        frame = heart.data.features.copy()
-        targets = heart.data.targets.copy()
-        if isinstance(targets, pd.DataFrame):
-            targets = targets.iloc[:, 0]
-        frame["target"] = pd.Series(targets).values
-        source = f"ucimlrepo fetch_ucirepo(id={HEART_UCI_ID})"
-    except Exception as exc:  # noqa: BLE001 - deliberate graceful fallback
-        print(f"[data_prep] online fetch failed ({type(exc).__name__}: {exc}); trying local CSV ...")
-        frame = None
-
-    # --- Attempt 2: local CSV ---
-    if frame is None:
-        path = Path(data_dir) / "heart.csv"
-        if not path.exists():
-            raise RuntimeError(
-                f"Cannot load the dataset.\n"
-                f"- online fetch (ucimlrepo id={HEART_UCI_ID}) failed, and\n"
-                f"- no CSV at expected path: {path}\n"
-                f"Please either enable internet once, or place the standard UCI heart "
-                f"disease CSV at: {path}\nExpected columns: {UCI_COLUMNS}"
-            )
-        frame = pd.read_csv(path)
-        source = f"local CSV {path}"
-
-    frame = _normalise_columns(frame)
-    missing = [c for c in UCI_COLUMNS if c not in frame.columns]
-    if missing:
-        raise RuntimeError(
-            f"Data source is missing required columns: {missing}\nExpected: {UCI_COLUMNS}"
-        )
-    frame = frame[UCI_COLUMNS]
-
-    print(
-        f"[data_prep] Loaded from {source} -> {len(frame)} rows, {len(frame.columns)} cols\n"
-        f"[data_prep] Raw target counts:\n{frame['target'].value_counts().sort_index().to_string()}"
+def download():
+    if (DATA / "manifest.json").exists():
+        verify_snapshot()
+        print("Verified existing snapshot; no download needed.")
+        return
+    request = urllib.request.Request(URL, headers={"User-Agent": "HeartRiskCollegeProject/1.0"})
+    with urllib.request.urlopen(request, timeout=90) as response:
+        content = response.read()
+    raw = DATA / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    (raw / "heart-disease.zip").write_bytes(content)
+    with zipfile.ZipFile(BytesIO(content)) as z:
+        for name in [*FILES.values(), "heart-disease.names"]:
+            matches = [n for n in z.namelist() if Path(n).name == name]
+            if len(matches) != 1:
+                raise ValueError(f"Archive missing/ambiguous file {name}")
+            (raw / name).write_bytes(z.read(matches[0]))
+    write_json(
+        DATA / "manifest.json",
+        {
+            "url": URL,
+            "retrieved_utc": datetime.now(timezone.utc).isoformat(),
+            "license": "CC BY 4.0 per UCI dataset page; attribution in data/README.md",
+            "target_mapping": "0 -> 0; original 1,2,3,4 -> 1",
+            "parsing": "headerless CSV; 13 original features then num; ? is missing",
+            "sha256": {p.name: sha256(p) for p in sorted(raw.iterdir()) if p.is_file()},
+        },
     )
+    print(f"Cached official archive and four cohorts in {raw}")
+
+
+def verify_snapshot():
+    path = DATA / "manifest.json"
+    if not path.exists():
+        raise FileNotFoundError("Dataset not cached. Run python data_prep.py --download")
+    manifest = read_json(path)
+    for name, expected in manifest["sha256"].items():
+        if sha256(DATA / "raw" / name) != expected:
+            raise ValueError(f"Dataset hash mismatch: {name}")
+    return manifest
+
+
+def load_cohort(cohort="cleveland"):
+    verify_snapshot()
+    frame = pd.read_csv(DATA / "raw" / FILES[cohort], header=None, names=COLUMNS + ["num"], na_values="?")
+    for c in frame:
+        frame[c] = pd.to_numeric(frame[c], errors="raise")
+    frame.insert(0, "row_id", [f"{cohort}:{i:04d}" for i in range(len(frame))])
+    frame.insert(1, "cohort", cohort)
     return frame
 
 
-def _normalise_columns(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    df.columns = [str(c).strip().lower() for c in df.columns]
-    return df
+def feature_groups(frame, mode="full"):
+    return pd.util.hash_pandas_object(frame[MODES[mode]].fillna(-99999).astype(float), index=False).astype(
+        str
+    )
 
 
-def clean(df: pd.DataFrame):
-    """Convert '?' -> NaN, enforce numeric dtypes, binarise target.
-
-    Returns a simple namespace with:
-      .df          cleaned features (numeric; NaN still present for ca/thal)
-      .target      binarised target (1 = disease, 0 = none)
-      .report_map  DataFrame: column -> report_group + dtype kind
-    """
-    df = df.copy()
-
-    # '?' -> NaN (Cleveland stores missing ca/thal as '?').
-    df = df.replace(MISSING_MARKER, np.nan)
-
-    feature_cols = [c for c in UCI_COLUMNS if c != "target"]
-    for col in feature_cols:
-        if df[col].dtype == object:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
-
-    # Binarise target: any disease category > 0 => present.
-    target = (pd.to_numeric(df["target"], errors="coerce") > 0).astype(int)
-
-    report_map = pd.DataFrame(
-        {
-            "column": feature_cols,
-            "report_group": [_report_group(c) for c in feature_cols],
-            "dtype": [
-                "categorical" if c in CATEGORICAL_COLUMNS else "continuous"
-                for c in feature_cols
-            ],
+def audit():
+    result = {"source": verify_snapshot(), "cohorts": {}}
+    for cohort in FILES:
+        df = load_cohort(cohort)
+        bad = {
+            c: sorted(df.loc[df[c].notna() & ~df[c].isin(v), c].unique().tolist())
+            for c, v in CATEGORIES.items()
         }
+        result["cohorts"][cohort] = {
+            "rows": len(df),
+            "raw_target_counts": {str(k): int(v) for k, v in df.num.value_counts().sort_index().items()},
+            "missing": {c: int(df[c].isna().sum()) for c in COLUMNS},
+            "invalid_categories": {c: v for c, v in bad.items() if v},
+            "nonpositive_measurements": {
+                c: int((df[c] <= 0).sum()) for c in ("age", "trestbps", "chol", "thalach")
+            },
+            "negative_oldpeak": int((df.oldpeak < 0).sum()),
+            "exact_feature_duplicate_rows": int(feature_groups(df).duplicated().sum()),
+        }
+    DATA.joinpath("processed").mkdir(parents=True, exist_ok=True)
+    write_json(DATA / "data_audit.json", result)
+    print(
+        pd.DataFrame(
+            {
+                c: {"rows": a["rows"], "missing_cells": sum(a["missing"].values())}
+                for c, a in result["cohorts"].items()
+            }
+        ).T.to_string()
     )
-
-    class PreparedData:
-        __slots__ = ("df", "target", "report_map")
-
-    out = PreparedData()
-    out.df = df[feature_cols]
-    out.target = target
-    out.report_map = report_map
-    return out
+    return result
 
 
-def _report_group(col: str) -> str:
-    for group, cols in REPORT_GROUPS.items():
-        if col in cols:
-            return group
-    return "untagged"
+def development_data():
+    df = load_cohort()
+    return df, validate_features(df[COLUMNS]), binary_target(df.num)
 
 
-def missing_summary(df: pd.DataFrame) -> pd.DataFrame:
-    """Per-column count + percentage of missing values."""
-    n = len(df)
-    return pd.DataFrame({"nulls": df.isna().sum()}).assign(
-        pct=lambda d: (d["nulls"] / n * 100).round(1)
+def external_data(cohort, mode, development):
+    """Complete supported inputs only; missing/invalids and development overlaps are excluded.
+
+    Zero pressure/cholesterol/heart rate is unavailable, never a measured zero.
+    Exclusion reasons are counted independently and can overlap. No fitted
+    transformation or threshold is learned from these cohorts.
+    """
+    df = load_cohort(cohort)
+    columns = MODES[mode]
+    valid = pd.Series(True, index=df.index)
+    checks = {
+        "missing_required_measurement": df[columns].isna().any(axis=1),
+        "invalid_target": ~df.num.isin([0, 1, 2, 3, 4]),
+    }
+    checks["invalid_category"] = pd.concat(
+        [df[c].notna() & ~df[c].isin(CATEGORIES[c]) for c in columns if c in CATEGORIES], axis=1
+    ).any(axis=1)
+    checks["invalid_numeric"] = pd.concat(
+        [
+            (df[c] <= 0) if c in ("age", "trestbps", "chol", "thalach") else (df[c] < 0)
+            for c in columns
+            if c not in CATEGORIES
+        ],
+        axis=1,
+    ).any(axis=1)
+    checks["overlap_with_development_features"] = feature_groups(df, mode).isin(
+        set(feature_groups(development, mode))
     )
+    reasons = {}
+    for reason, mask in checks.items():
+        reasons[reason] = int(mask.sum())
+        valid &= ~mask
+    subset = df.loc[valid].copy()
+    duplicates = feature_groups(subset, mode).duplicated()
+    reasons["within_cohort_duplicate_rows"] = int(duplicates.sum())
+    subset = subset.loc[~duplicates]
+    eligibility = {
+        "cohort": cohort,
+        "mode": mode,
+        "source_rows": len(df),
+        "eligible_rows": len(subset),
+        "excluded_rows": len(df) - len(subset),
+        "reason_counts_may_overlap": reasons,
+        "policy": "complete supported inputs; exclude invalids and exact development overlaps",
+    }
+    return subset, validate_features(subset[columns], mode, False), binary_target(subset.num), eligibility
 
 
-def impute_median(df: pd.DataFrame) -> pd.DataFrame:
-    """Median-impute remaining NaN columns (mostly ca / thal in Cleveland)."""
-    df = df.copy()
-    for col in df.columns:
-        if df[col].isna().any():
-            med = float(df[col].median())
-            if np.isnan(med):
-                raise RuntimeError(f"Column '{col}' is entirely missing; cannot impute.")
-            n_before = int(df[col].isna().sum())
-            df[col] = df[col].fillna(med)
-            print(f"[data_prep] imputed '{col}': {n_before} missing -> median {med:.2f}")
-    return df
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--download", action="store_true")
+    p.add_argument("--audit", action="store_true")
+    p.add_argument("--source", choices=["uci-original"], default="uci-original")
+    args = p.parse_args()
+    if args.download:
+        download()
+    if args.audit or not args.download:
+        audit()

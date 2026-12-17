@@ -1,0 +1,554 @@
+[
+  {
+    "id": "logistic-01",
+    "family": "logistic",
+    "params": {
+      "C": 1.0,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "logistic-02",
+    "family": "logistic",
+    "params": {
+      "C": 10.0,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "logistic-03",
+    "family": "logistic",
+    "params": {
+      "C": 0.01,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "logistic-04",
+    "family": "logistic",
+    "params": {
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "logistic-05",
+    "family": "logistic",
+    "params": {
+      "C": 10.0,
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "logistic-06",
+    "family": "logistic",
+    "params": {
+      "C": 1.0,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "logistic-07",
+    "family": "logistic",
+    "params": {
+      "C": 0.1,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "logistic-08",
+    "family": "logistic",
+    "params": {
+      "C": 0.01,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "logistic-09",
+    "family": "logistic",
+    "params": {
+      "C": 0.01,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "logistic-10",
+    "family": "logistic",
+    "params": {
+      "C": 0.1,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "logistic-11",
+    "family": "logistic",
+    "params": {
+      "C": 10.0,
+      "class_weight": "balanced"
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "logistic-12",
+    "family": "logistic",
+    "params": {
+      "C": 1.0,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "svm-01",
+    "family": "svm",
+    "params": {
+      "C": 10.0,
+      "gamma": 0.1,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-02",
+    "family": "svm",
+    "params": {
+      "C": 1.0,
+      "gamma": "scale",
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-03",
+    "family": "svm",
+    "params": {
+      "C": 10.0,
+      "gamma": 0.1,
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-04",
+    "family": "svm",
+    "params": {
+      "C": 1.0,
+      "gamma": 0.1,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "svm-05",
+    "family": "svm",
+    "params": {
+      "C": 1.0,
+      "gamma": 0.1,
+      "class_weight": "balanced"
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "svm-06",
+    "family": "svm",
+    "params": {
+      "C": 1.0,
+      "gamma": 0.01,
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "svm-07",
+    "family": "svm",
+    "params": {
+      "C": 0.1,
+      "gamma": "scale",
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-08",
+    "family": "svm",
+    "params": {
+      "C": 10.0,
+      "gamma": "scale",
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-09",
+    "family": "svm",
+    "params": {
+      "C": 10.0,
+      "gamma": 0.1,
+      "class_weight": "balanced"
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "svm-10",
+    "family": "svm",
+    "params": {
+      "C": 1.0,
+      "gamma": 0.01,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-11",
+    "family": "svm",
+    "params": {
+      "C": 0.1,
+      "gamma": 0.01,
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "svm-12",
+    "family": "svm",
+    "params": {
+      "C": 1.0,
+      "gamma": 0.1,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "forest-01",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 8,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "forest-02",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "forest-03",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 8,
+      "max_features": 0.7,
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "forest-04",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 8,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "forest-05",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "forest-06",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 4,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "forest-07",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "min_samples_leaf": 4,
+      "max_features": 0.7,
+      "class_weight": "balanced"
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "forest-08",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 8,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "forest-09",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "forest-10",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 8,
+      "min_samples_leaf": 4,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "forest-11",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 8,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "forest-12",
+    "family": "forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "min_samples_leaf": 8,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-01",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.03,
+      "max_depth": 1,
+      "min_samples_leaf": 5
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-02",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 50,
+      "learning_rate": 0.03,
+      "max_depth": 1,
+      "min_samples_leaf": 5
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-03",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 50,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 5
+    },
+    "engineered": false,
+    "calibrated": true
+  },
+  {
+    "id": "boosting-04",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 5
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-05",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 5
+    },
+    "engineered": true,
+    "calibrated": true
+  },
+  {
+    "id": "boosting-06",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 50,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 10
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-07",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 50,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 5
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-08",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 10
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-09",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 50,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 5
+    },
+    "engineered": true,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-10",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "min_samples_leaf": 10
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-11",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.03,
+      "max_depth": 1,
+      "min_samples_leaf": 5
+    },
+    "engineered": false,
+    "calibrated": false
+  },
+  {
+    "id": "boosting-12",
+    "family": "boosting",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 10
+    },
+    "engineered": true,
+    "calibrated": false
+  }
+]

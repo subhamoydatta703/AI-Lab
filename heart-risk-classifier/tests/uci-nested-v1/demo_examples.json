@@ -1,0 +1,194 @@
+[
+  {
+    "description": "full true negative \u00b7 cleveland:0003",
+    "inputs": {
+      "age": 37.0,
+      "sex": 1.0,
+      "cp": 3.0,
+      "trestbps": 130.0,
+      "chol": 250.0,
+      "fbs": 0.0,
+      "restecg": 0.0,
+      "thalach": 187.0,
+      "exang": 0.0,
+      "oldpeak": 3.5,
+      "slope": 3.0,
+      "ca": 0.0,
+      "thal": 3.0
+    },
+    "historical_outer_decision": {
+      "true_class": 0,
+      "prediction": 0,
+      "score": 0.3291244245962654,
+      "threshold": 0.3366225194835858
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "full true positive \u00b7 cleveland:0001",
+    "inputs": {
+      "age": 67.0,
+      "sex": 1.0,
+      "cp": 4.0,
+      "trestbps": 160.0,
+      "chol": 286.0,
+      "fbs": 0.0,
+      "restecg": 2.0,
+      "thalach": 108.0,
+      "exang": 1.0,
+      "oldpeak": 1.5,
+      "slope": 2.0,
+      "ca": 3.0,
+      "thal": 3.0
+    },
+    "historical_outer_decision": {
+      "true_class": 1,
+      "prediction": 1,
+      "score": 0.9631386837696256,
+      "threshold": 0.3802001822734426
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "full false positive \u00b7 cleveland:0000",
+    "inputs": {
+      "age": 63.0,
+      "sex": 1.0,
+      "cp": 1.0,
+      "trestbps": 145.0,
+      "chol": 233.0,
+      "fbs": 1.0,
+      "restecg": 2.0,
+      "thalach": 150.0,
+      "exang": 0.0,
+      "oldpeak": 2.3,
+      "slope": 3.0,
+      "ca": 0.0,
+      "thal": 6.0
+    },
+    "historical_outer_decision": {
+      "true_class": 0,
+      "prediction": 1,
+      "score": 0.4085472745397334,
+      "threshold": 0.3562169870053991
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "full false negative \u00b7 cleveland:0016",
+    "inputs": {
+      "age": 48.0,
+      "sex": 1.0,
+      "cp": 2.0,
+      "trestbps": 110.0,
+      "chol": 229.0,
+      "fbs": 0.0,
+      "restecg": 0.0,
+      "thalach": 168.0,
+      "exang": 0.0,
+      "oldpeak": 1.0,
+      "slope": 3.0,
+      "ca": 0.0,
+      "thal": 7.0
+    },
+    "historical_outer_decision": {
+      "true_class": 1,
+      "prediction": 0,
+      "score": 0.1002977442464325,
+      "threshold": 0.3802001822734426
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "reduced true negative \u00b7 cleveland:0004",
+    "inputs": {
+      "age": 41.0,
+      "sex": 0.0,
+      "cp": 2.0,
+      "trestbps": 130.0,
+      "chol": 204.0,
+      "fbs": 0.0,
+      "restecg": 2.0,
+      "thalach": 172.0,
+      "exang": 0.0,
+      "oldpeak": 1.4,
+      "slope": 1.0
+    },
+    "historical_outer_decision": {
+      "true_class": 0,
+      "prediction": 0,
+      "score": 0.1471809515343256,
+      "threshold": 0.2796371975103352
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "reduced true positive \u00b7 cleveland:0001",
+    "inputs": {
+      "age": 67.0,
+      "sex": 1.0,
+      "cp": 4.0,
+      "trestbps": 160.0,
+      "chol": 286.0,
+      "fbs": 0.0,
+      "restecg": 2.0,
+      "thalach": 108.0,
+      "exang": 1.0,
+      "oldpeak": 1.5,
+      "slope": 2.0
+    },
+    "historical_outer_decision": {
+      "true_class": 1,
+      "prediction": 1,
+      "score": 0.9488595395066431,
+      "threshold": 0.3476152051498313
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "reduced false positive \u00b7 cleveland:0000",
+    "inputs": {
+      "age": 63.0,
+      "sex": 1.0,
+      "cp": 1.0,
+      "trestbps": 145.0,
+      "chol": 233.0,
+      "fbs": 1.0,
+      "restecg": 2.0,
+      "thalach": 150.0,
+      "exang": 0.0,
+      "oldpeak": 2.3,
+      "slope": 3.0
+    },
+    "historical_outer_decision": {
+      "true_class": 0,
+      "prediction": 1,
+      "score": 0.5480518813554554,
+      "threshold": 0.3600406781964211
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  },
+  {
+    "description": "reduced false negative \u00b7 cleveland:0016",
+    "inputs": {
+      "age": 48.0,
+      "sex": 1.0,
+      "cp": 2.0,
+      "trestbps": 110.0,
+      "chol": 229.0,
+      "fbs": 0.0,
+      "restecg": 0.0,
+      "thalach": 168.0,
+      "exang": 0.0,
+      "oldpeak": 1.0,
+      "slope": 3.0
+    },
+    "historical_outer_decision": {
+      "true_class": 1,
+      "prediction": 0,
+      "score": 0.1688813850328149,
+      "threshold": 0.3476152051498313
+    },
+    "note": "Final refit may predict differently; the displayed outcome name describes outer CV only."
+  }
+]

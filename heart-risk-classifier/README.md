@@ -1,117 +1,128 @@
-# Heart Disease Risk Classifier (prototype)
+# Heart Risk Classifier
 
-A teaching/demonstration prototype that predicts a patient's heart disease risk as
-**Low / Medium / High** from values on their own medical reports, and explains *why*
-the model reached that result using SHAP.
+A completed college machine learning project using the **original UCI Heart Disease data**, with reproducible training, nested evaluation, a Streamlit interface, and SHAP explanations of the exact saved predictor.
 
-> **Not a diagnostic tool.** This gives no medical advice, does not read images/scans,
-> and does not replace a doctor. It only outputs a risk level and an explanation.
+The outcome is **recorded coronary heart disease presence**, not future heart attacks or ten-year risk. This is an educational demonstration, not a diagnostic tool.
 
-## Stack
+## Run the application
 
-Python, pandas, NumPy, scikit-learn, SHAP, Streamlit, ucimlrepo. No other ML frameworks.
-
-## Project layout
-
-```
-heart-risk-classifier/
-├── data_prep.py      # load (ucimlrepo id=45, falls back to data/heart.csv), clean, report mapping, class balance
-├── features.py       # small set of physiologically-justified engineered features
-├── train.py          # 5-fold CV baseline, grid-search RF, ensemble compare, threshold + risk-band tuning, saves artifacts
-├── explain.py        # SHAP explanation, reusable for any single patient
-├── app.py            # Streamlit interface (form matches the three report groups)
-├── requirements.txt
-├── artifacts/        # model.pkl, model_metrics.json, risk_cutoffs.json (written by train.py)
-└── data/             # optional local CSV fallback: heart.csv
-```
-
-## How to run
+The trained models, original dataset snapshot, experiment records, and executed notebook are included. From this folder:
 
 ```bash
-cd heart-risk-classifier
-python3 -m venv venv
-source venv/bin/activate            # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-# 1) Train + evaluate + save artifacts (needs internet once for the dataset, or place
-#    a CSV at data/heart.csv with columns: age, sex, cp, trestbps, chol, fbs, restecg,
-#    thalach, exang, oldpeak, slope, ca, thal, target)
-python train.py
-
-# 2) Launch the app (everything runs inside the Streamlit process; no backend)
+# The environment created during implementation is ready to use locally:
+source .venv/bin/activate
 streamlit run app.py
 ```
 
-The dataset is the **UCI Heart Disease (Cleveland)** set, fetched at runtime via
-`ucimlrepo` (id=45, 303 patients). If the network is unavailable the loader falls back
-to a local CSV at `data/heart.csv`.
+Open the local URL printed by Streamlit. Enter measurements or choose a clearly labeled public-dataset example. The app does not save entered measurements.
 
-## Input form (matches the three report groups)
+Local user-test packets and clinical-source materials are excluded from Git with `.gitignore`; they are not needed to run the application. The app’s demonstration examples are stored separately under `tests/uci-nested-v1/`.
 
-| Report group | Fields | Required? |
-| --- | --- | --- |
-| Lipid / Blood | cholesterol, fasting blood sugar | Required |
-| ECG | resting ECG, max heart rate, ST depression (oldpeak), ST slope, exercise angina | Required |
-| Echocardiography | major vessels colored (ca), thalassemia (thal) | Optional — improves confidence when provided |
-| (Clinical) | age, sex, chest-pain type, resting blood pressure | Needed by the model |
+The interface follows the selected first design: a teal sidebar, grouped measurement form, and a separate result panel with the model score, classification, and SHAP explanation. **Recall and accuracy appear only in Model performance**, not on the assessment screen. The project report remains a local document and is not displayed or offered for download in the app. Inputs stack on narrow screens; fonts and icons are bundled locally for offline use.
 
-The app notes that the echo report is optional; when omitted it uses typical values.
+For a new computer, use **Python 3.12** and the tested dependency lock:
 
-## Risk bands (derived from the score distribution, not arbitrary)
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pytest -q
+streamlit run app.py
+```
 
-Cutoffs were chosen by a percentile sweep over **out-of-fold** predicted probabilities
-(the model is never tuned on the held-out test set). Chosen values:
+`requirements.txt` describes runtime dependency ranges; `requirements-dev.txt` adds testing/notebook tools. `requirements-lock.txt` pins the complete tested environment, including development tools. The saved models check Python major/minor and exact NumPy/pandas/scikit-learn versions; use the lock when loading them. Model files are trusted local Python pickle artifacts, not upload inputs.
 
-- **Low**: predicted disease probability `< 0.18`
-- **Medium**: `0.18 – 0.86`
-- **High**: `≥ 0.86`
+## Deploy on Streamlit Community Cloud
 
-These correspond to the 25th and 85th percentiles of the model's own output scores. In
-the training distribution, the Low band contains only ~5% true-disease cases while the
-High band contains ~97% — i.e. the bands separate the classes well. The separate
-disease/no-disease decision threshold was tuned to **0.30** so that recall on real
-disease cases is ≥ 90%.
+Push the application and its runtime files to GitHub, then create an app at [share.streamlit.io](https://share.streamlit.io/). Select this repository, the deployed branch, and `heart-risk-classifier/app.py` as the main file. Use Python 3.12 if prompted. Keep `requirements.txt`, `artifacts/uci-nested-v1/`, and `tests/uci-nested-v1/` in the repository: the app needs the dependencies, saved models, evaluation metrics, figures, and demo examples. Do not commit `.venv/`, credentials, or local `user-test-reports/`; those materials are not used by the app.
 
-## Results (actual, measured — 5-fold CV + held-out test)
+## Measured results
 
-| Model | Accuracy (5-fold CV) | Recall (5-fold CV) |
-| --- | --- | --- |
-| Logistic Regression (baseline) | 0.843 | 0.783 |
-| Random Forest (grid-searched: 100 trees, no depth limit, leaf=1) | 0.831 | 0.792 |
-| LR + RF soft-voting ensemble | 0.835 | 0.774 |
+Run `uci-nested-v1`: 303 real Cleveland records, 139 positive and 164 negative. Two predeclared runs of 5-fold outer CV; model, features, calibration, and operating threshold selected inside 4-fold inner CV. Each repeat evaluates the same patients once; repeated predictions are not additional independent patients.
 
-**Selected model: Random Forest** (best balance; the ensemble did not clearly improve it).
+| Input mode / operating policy | Accuracy | Recall | Specificity | Precision | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full, recall-focused threshold selection | 78.2% | 88.1% | 69.8% | 71.3% | 0.907 |
+| Full, default threshold 0.50 | 85.5% | 81.3% | 89.0% | 86.3% | 0.907 |
+| Reduced, recall-focused threshold selection | 74.1% | 87.4% | 62.8% | 66.6% | 0.859 |
+| Reduced, default threshold 0.50 | 77.4% | 74.8% | 79.6% | 75.6% | 0.859 |
 
-Threshold tuning picked **0.30** to reach ≥ 90% recall. On the **held-out test set**
-(61 patients):
+These are means of per-repeat pooled held-out metrics. **Accuracy above 90% was not reached. Held-out recall of 90% was not reached either**, even though inner selection targeted it. No split or target was changed to improve the headline.
 
-- Accuracy: **0.770**
-- Recall: **1.000** (28/28 real disease cases caught; 14 healthy patients flagged as
-  high — a conservative, catch-more trade-off).
+For full mode at the selected operating points, conditional patient-cluster bootstrap 95% intervals are **73.8–82.7% accuracy** and **82.3–93.1% recall**. These intervals condition on the fitted CV runs; they do not measure every source of training uncertainty. The historical prototype already used Cleveland, so this is revised internal evaluation, not independent clinical validation.
 
-### About the 90% accuracy target
+The final demonstration models are regularized Logistic Regression pipelines selected on all Cleveland development data after evaluation: full threshold **0.2409**, reduced threshold **0.3220**. Their selection scores are development evidence, not fresh test scores. Logistic Regression, Random Forest, calibrated RBF SVM, and Gradient Boosting all had the same bounded search policy.
 
-**The 90% accuracy target was not reached.** The honest ceiling on this data is roughly
-**83–84% accuracy** (RF / LR 5-fold CV) at the default threshold. Pushing recall to ≥ 90%
-(lowering the threshold to 0.30) raised test recall to 100% but dropped test accuracy to
-**77%** because of false positives — the classic accuracy/recall trade-off. We report
-both numbers rather than quietly over-reporting accuracy.
+**External generalization is limited.** Under a complete-input policy, reduced mode has 95 eligible Hungarian records (77.9% accuracy, 97.1% recall, **29.6% specificity**) and 64 eligible VA records (85.9% accuracy, 100% recall, **10.0% specificity**). Many false positives remain. Only one record per center qualifies for full mode; that is insufficient evidence. Switzerland has zero recorded cholesterol in all rows, making it incompatible with both modes. Exclusions introduce selection bias; see the report for denominators, intervals, and all exclusion reasons.
 
-**What limits it:** the dataset is small (303 patients) and the classes overlap in the
-feature space (there is no clean decision boundary on these 13 measurements). CV fold
-recall ranged roughly 0.68–0.87, showing high variance from the small sample. Resampling
-(SMOTE) and feature selection were intentionally kept simple for this prototype; larger
-or richer data would be the main lever to close the gap to 90%.
+- [Project report](PROJECT_REPORT.md)
+- [Detailed experiment report](tests/uci-nested-v1/FINAL_REPORT.md)
+- [Model card](tests/uci-nested-v1/MODEL_CARD.md)
+- [Executed notebook](notebooks/01_data_and_model.ipynb)
+- [Original implementation plan](IMPLEMENTATION_PLAN.md)
+- [Data attribution and provenance](data/README.md)
 
-## Explanation (SHAP)
+## Inputs and model modes
 
-Every prediction comes with the top contributing factors and the direction each one
-pushed the result, e.g. *"high cholesterol and ST depression pushed toward High risk."*
-A bar chart of the top contributors is shown in the app.
+| Group | Inputs |
+| --- | --- |
+| Clinical | Age, recorded sex, chest-pain category, resting blood pressure |
+| Blood | Total cholesterol, fasting blood sugar >120 mg/dL |
+| Resting ECG | Original resting ECG category |
+| Exercise test | Maximum achieved heart rate, exercise angina, ST depression, peak ST slope |
+| Specialized tests, optional | `ca`: vessels colored by fluoroscopy; `thal`: thallium stress-test result |
 
-## Notes / caveats
+Full mode uses all 13 predictors. If either specialized result is unknown, a **separately trained 11-input reduced model** is used. Required clinical, blood, resting ECG, and exercise measurements must still be available. A missing test is never replaced with a normal result. `ca` and `thal` are not echocardiography or thalassemia measurements.
 
-- This is a prototype: correctness and clarity were prioritised over engineering polish.
-- Category values use the original UCI coding (chest pain 1–4, ST slope 1–3,
-  thalassemia 3/6/7) — the form already matches this.
-- Median imputation was used for the handful of missing `ca`/`thal` values.
+Original UCI category coding is enforced: chest pain 1–4; slope 1–3; `thal` 3/6/7. Units are shown in the form. ST depression is labeled using the original UCI scale rather than assuming an undocumented unit. Values outside the observed training range are flagged; those ranges are not clinical normal ranges.
+
+The app shows an estimated score, operating decision and threshold, selected mode, and SHAP contributions. Results at or above the saved mode-specific threshold show **Possible heart disease flagged**; results below it show **Heart disease not flagged by the model**. A negative result does not rule out disease or confirm health. The percentage is not accuracy, heart-damage severity, or a prediction of future disease. Contributions explain associations in the model relative to training background, not causes of disease. Unvalidated Low/Medium/High clinical labels are disabled; the target is binary.
+
+## Reproduce training and evaluation
+
+The cached official data is loaded offline and SHA-256 verified. Network access is needed only if acquiring an absent snapshot:
+
+```bash
+python data_prep.py --download --audit
+python evaluate.py --nested-cv
+python train.py --fit-final
+python evaluate.py --external
+python evaluate.py --diagnostics
+python evaluate.py --report
+python -m pytest -q
+```
+
+The included run resumes completed evaluation folds and preserves its final models and external results. For a **new reproduction**, copy `config.json`, change its `run_id` (for example to `uci-reproduction-1`), then pass `--config your-config.json` to each evaluate/train command above. Keep every other setting unchanged for a comparable reproduction. Expect thousands of fits; runtime depends on CPU. Searches use four workers, with each estimator restricted to one worker. Do not delete the original report to conceal a prior run.
+
+The original policy uses 48 fixed configurations across four families per mode, seeds 42/137, fold-local median/mode imputation, optional three-feature engineering, optional sigmoid calibration, and no resampling. It maximizes inner accuracy subject to recall ≥0.90 and specificity ≥0.60, with a predeclared 0.01 accuracy tolerance for simpler models. If infeasible, it records a fallback using F2 and the specificity floor. Those are experimental choices, not validated medical requirements.
+
+## Notebook
+
+The committed notebook has been executed and can be read without starting a kernel. To execute it locally with the project environment:
+
+```bash
+python -m ipykernel install --prefix .venv --name heart-risk-classifier --display-name 'Heart Risk Classifier (.venv)'
+python execute_notebook.py
+```
+
+It calls the same data/inference modules as the app and reads saved evaluation evidence. It supports launch from the repository, project, or notebook directory. For an interactive Jupyter installation, select the registered project kernel.
+
+## Project files
+
+| File or folder | Purpose |
+| --- | --- |
+| `schema.py`, `data_prep.py` | Validated original feature/target contract; explicit download, offline cache, audit |
+| `modeling.py`, `features.py`, `splitting.py` | Serializable fold-local predictors and group-safe partitions |
+| `selection.py`, `metrics.py`, `evaluate.py` | Nested selection, operating thresholds, honest metrics and uncertainty |
+| `train.py` | Final refitting and versioned artifacts |
+| `predict.py`, `explain.py`, `app.py` | Shared raw-input inference, exact-predictor SHAP, local interface |
+| `diagnostics.py`, `reporting.py` | Learning/shuffled-label checks, figures, report, model card |
+| `config.json` | Frozen evaluation policy and search budget |
+| `artifacts/current.json` | Selected completed run |
+| `artifacts/legacy/` | Original prototype artifacts, preserved and unused |
+| `tests/uci-nested-v1/` | Saved partitions, predictions, candidates, thresholds, metrics, figures and reports used by the app |
+| `tests/` | Data, leakage, selection, inference, explanation, artifact, metric and app checks |
+
+Large threshold tables use lossless `.csv.gz` compression and can be read directly with `pandas.read_csv`. The submission also includes a [presentation outline](PRESENTATION.md) and [implementation/validation record](IMPLEMENTATION_STATUS.md).
+
+The original prototype's reports and scores are preserved as historical evidence. Its full-data imputation, restricted RF/ensemble choice, incorrect medical labels, and explanation representation bug have been replaced. The supplied Scientific Reports comparison is marked [retracted by its publisher](https://www.nature.com/articles/s41598-025-93675-1); it is not used as supporting evidence.

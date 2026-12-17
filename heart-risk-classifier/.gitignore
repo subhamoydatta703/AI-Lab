@@ -1,0 +1,48 @@
+# Python environments and generated files
+.python/
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local credentials and private keys
+.env*
+.envrc
+.netrc
+.aws/
+.azure/
+.gcloud/
+.config/gcloud/
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.tfstate
+*.tfstate.*
+credentials.json
+credentials.*
+secrets.json
+secrets.*
+service-account*.json
+
+# Local run state; retain evaluation data required by the app
+reports/*/progress.json
+tests/*/progress.json
+
+# Medical-source and generated test packets are local review material
+/user-test-reports/
