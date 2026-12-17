@@ -53,6 +53,8 @@ def test_app_rejects_empty_measurements(completed_run):
     app.button(key="generate_assessment").click().run()
     assert not app.exception
     assert app.error
+    assert "unknown" not in app.error[0].value.lower()
+    assert "required" not in app.error[0].value.lower()
 
 
 @pytest.mark.parametrize("mode", ["full", "reduced"])

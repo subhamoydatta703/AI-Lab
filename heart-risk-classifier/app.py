@@ -315,7 +315,10 @@ def assessment(run_id, report_dir):
                 result = predict_patient(submitted_raw, run_id)
                 artifact = get_artifact(result["mode"], run_id)
             except (ValueError, FileNotFoundError, TypeError) as exc:
-                st.session_state["assessment_error"] = str(exc)
+                message = str(exc)
+                if message.startswith("Required measurements are unknown"):
+                    message = "We couldn't generate an assessment. Please check the measurements and try again."
+                st.session_state["assessment_error"] = message
             else:
                 st.session_state["assessment_result"] = result
                 with st.spinner("Explaining the model’s result…"):
