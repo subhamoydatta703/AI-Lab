@@ -306,12 +306,13 @@ def assessment(run_id, report_dir):
                     )
                     st.caption(examples[selected - 1]["note"])
         if submitted:
-            st.session_state["assessment_draft"] = dict(raw)
+            submitted_raw = {name: st.session_state.get(f"input_{name}") for name in COLUMNS}
+            st.session_state["assessment_draft"] = submitted_raw
             st.session_state.pop("assessment_result", None)
             st.session_state.pop("assessment_explanation", None)
             st.session_state.pop("assessment_error", None)
             try:
-                result = predict_patient(raw, run_id)
+                result = predict_patient(submitted_raw, run_id)
                 artifact = get_artifact(result["mode"], run_id)
             except (ValueError, FileNotFoundError, TypeError) as exc:
                 st.session_state["assessment_error"] = str(exc)
@@ -320,7 +321,7 @@ def assessment(run_id, report_dir):
                 with st.spinner("Explaining the model’s result…"):
                     try:
                         st.session_state["assessment_explanation"] = explain.explain_patient(
-                            artifact, raw, get_explainer(result["mode"], run_id)
+                            artifact, submitted_raw, get_explainer(result["mode"], run_id)
                         )
                     except Exception:
                         st.session_state["assessment_explanation"] = None
