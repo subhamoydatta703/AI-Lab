@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local UI design and browser-review artifacts (not used by the app)
+/heart-risk-classifier/ui/design-options/
+/heart-risk-classifier/ui/screenshots/
