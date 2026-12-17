@@ -73,7 +73,8 @@ def validate_features(frame, mode="full", allow_missing=True):
         if c in ("age", "trestbps", "chol", "thalach") and (out[c] == 0).any():
             raise ValueError(f"{c}: zero is not a measured value")
     if not allow_missing and out.isna().any().any():
-        raise ValueError("Required measurements are unknown; enter measured values")
+        unknown = out.columns[out.isna().any()].tolist()
+        raise ValueError(f"Required measurements are unknown: {', '.join(unknown)}")
     return out
 
 

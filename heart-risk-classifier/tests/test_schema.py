@@ -29,7 +29,7 @@ def test_unknown_preserved(small_frame):
     X, _ = small_frame
     X.loc[0, "thal"] = np.nan
     assert np.isnan(validate_features(X).loc[0, "thal"])
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="thal"):
         validate_features(X, allow_missing=False)
 
 

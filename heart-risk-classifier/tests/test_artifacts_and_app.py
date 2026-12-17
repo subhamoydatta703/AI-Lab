@@ -70,6 +70,42 @@ def test_app_predicts_each_mode(completed_run, mode):
     assert not any("Explanation unavailable" in w.value for w in app.warning)
 
 
+def test_app_predicts_manual_form_values(completed_run):
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+    values = {
+        "input_age": 67,
+        "input_sex": 0,
+        "input_cp": 2,
+        "input_trestbps": 106,
+        "input_chol": 220,
+        "input_fbs": 0,
+        "input_restecg": 0,
+        "input_thalach": 150,
+        "input_exang": 0,
+        "input_oldpeak": 2,
+        "input_slope": 1,
+        "input_ca": 3,
+        "input_thal": 7,
+    }
+    categories = {
+        "input_sex",
+        "input_cp",
+        "input_fbs",
+        "input_restecg",
+        "input_exang",
+        "input_slope",
+        "input_ca",
+        "input_thal",
+    }
+    for key, value in values.items():
+        widget = app.selectbox(key=key) if key in categories else app.number_input(key=key)
+        widget.set_value(value)
+    app.button(key="generate_assessment").click().run()
+    assert not app.exception
+    assert not app.error
+    assert len(app.metric) == 1
+
+
 def test_assessment_keeps_evaluation_figures_separate(completed_run):
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
     assert not app.exception
